@@ -1,0 +1,481 @@
+
+/* =========================================
+   NEXORA DIGITAL
+   Main stylesheet
+   ========================================= */
+
+
+/* ===== 1. CSS VARIABLES ===== */
+
+:root {
+    --color-background: #0b1220;
+    --color-surface: #111c2e;
+    --color-card: #17243a;
+    --color-border: #293b55;
+
+    --color-primary: #38d9c5;
+    --color-primary-dark: #0b1220;
+
+    --color-text: #f5f7fa;
+    --color-text-muted: #bdc8d8;
+    --color-focus: #f2b84b;
+
+    --font-main: Arial, sans-serif;
+
+    --container-width: 1200px;
+
+    --spacing-small: 1rem;
+    --spacing-medium: 1.5rem;
+    --spacing-large: 3rem;
+    --spacing-section: 5rem;
+
+    --radius-small: 0.4rem;
+    --radius-medium: 0.8rem;
+}
+
+
+/* ===== 2. RESET AND GLOBAL STYLES ===== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-main);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+
+/* ===== 3. ACCESSIBILITY ===== */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+    border-radius: var(--radius-small);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ===== 4. HEADER AND NAVIGATION ===== */
+
+.header {
+    background-color: var(--color-surface);
+    padding: 1rem 5%;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-small);
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+.nav__logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    list-style: none;
+}
+
+.nav__link {
+    display: inline-block;
+    padding: 0.25rem 0;
+    transition: color 0.2s ease;
+}
+
+.nav__link:hover {
+    color: var(--color-primary);
+}
+
+
+/* ===== 5. HERO SECTION ===== */
+
+.hero {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 4rem 7%;
+}
+
+.hero__label {
+    color: var(--color-primary);
+    letter-spacing: 0.2rem;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero__title {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 1.1;
+    margin: 1rem 0;
+    max-width: 900px;
+}
+
+.hero__text {
+    max-width: 35rem;
+    color: var(--color-text-muted);
+    margin-bottom: 2rem;
+}
+
+.hero__button {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: var(--color-primary-dark);
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--radius-small);
+    font-weight: bold;
+    transition: transform 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.hero__button:hover {
+    background-color: #57ead8;
+    transform: translateY(-2px);
+}
+
+
+/* ===== 6. SHARED SECTION STYLES ===== */
+
+.team,
+.services,
+.projects,
+.contact {
+    padding: var(--spacing-large) 7%;
+}
+
+.team,
+.services,
+.projects {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.team__title,
+.services__title,
+.projects__title,
+.contact__title {
+    font-size: clamp(1.7rem, 4vw, 2rem);
+    margin-bottom: 1rem;
+}
+
+.team__intro,
+.services__intro,
+.projects__intro,
+.contact__intro {
+    color: var(--color-text-muted);
+    margin-bottom: 2rem;
+    max-width: 60rem;
+}
+
+
+/* ===== 7. TEAM SECTION ===== */
+
+.team__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-medium);
+    margin-top: 2rem;
+    list-style: none;
+}
+
+.team__item {
+    display: flex;
+}
+
+.team-card {
+    width: 100%;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    padding: 2rem;
+    border-radius: var(--radius-medium);
+}
+
+.team-card__name {
+    color: var(--color-primary);
+    margin-bottom: 0.2rem;
+}
+
+.team-card__role {
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.team-card__text {
+    color: var(--color-text);
+    margin-bottom: 0;
+}
+
+
+/* ===== 8. SERVICES SECTION ===== */
+
+.services__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-medium);
+}
+
+.service-card {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    padding: 2rem;
+    border-radius: var(--radius-medium);
+}
+
+.service-card__title {
+    margin-bottom: 0.5rem;
+}
+
+.service-card__text {
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+
+/* ===== 9. PROJECTS SECTION ===== */
+
+.projects__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-medium);
+    padding: 0;
+    list-style: none;
+}
+
+.project-card {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    padding: 2rem;
+    border-radius: var(--radius-medium);
+}
+
+.project-card--featured {
+    border-color: var(--color-primary);
+}
+
+.project-card__title {
+    margin-bottom: 0.5rem;
+}
+
+.project-card__text {
+    color: var(--color-text-muted);
+}
+
+.project-card__technology {
+    color: var(--color-primary);
+    margin-top: 1.5rem;
+    margin-bottom: 0;
+    font-weight: bold;
+}
+
+
+/* ===== 10. CONTACT SECTION ===== */
+
+.contact {
+    background-color: var(--color-surface);
+}
+
+.contact__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+}
+
+.contact__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    padding: 1.5rem;
+}
+
+.contact__name {
+    color: var(--color-primary);
+    margin: 0;
+}
+
+.contact__link {
+    display: inline-block;
+    margin: 0;
+    color: var(--color-primary);
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    transition: color 0.2s ease;
+}
+
+.contact__link:hover {
+    color: #57ead8;
+}
+
+
+/* ===== 11. FOOTER ===== */
+
+.footer {
+    text-align: center;
+    padding: 2rem 5%;
+    color: var(--color-text-muted);
+    background-color: var(--color-background);
+}
+
+.footer__text {
+    margin-bottom: 0;
+}
+
+
+/* ===== 12. TABLET RESPONSIVE DESIGN ===== */
+
+@media (min-width: 600px) {
+
+    .nav {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .nav__list {
+        gap: 1rem 1.5rem;
+    }
+
+    .team__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .services__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ===== 13. DESKTOP RESPONSIVE DESIGN ===== */
+
+@media (min-width: 900px) {
+
+    .hero {
+        min-height: 75vh;
+        padding: 5rem 10%;
+    }
+
+    .team,
+    .services,
+    .projects,
+    .contact {
+        padding: var(--spacing-section) 7%;
+    }
+
+    .team__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .services__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+/* ===== 14. SMALL SCREEN ADJUSTMENTS ===== */
+
+@media (max-width: 599px) {
+
+    .contact__list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .header {
+        padding: 1rem 5%;
+    }
+
+    .nav__list {
+        gap: 0.5rem 0.8rem;
+    }
+
+    .hero {
+        padding: 3rem 6%;
+    }
+
+    .team,
+    .services,
+    .projects,
+    .contact {
+        padding: 3rem 6%;
+    }
+
+    .team-card,
+    .service-card,
+    .project-card,
+    .contact__item {
+        padding: 1.5rem;
+    }
+
+    .hero__title {
+        font-size: clamp(2.2rem, 10vw, 2.8rem);
+    }
+}
